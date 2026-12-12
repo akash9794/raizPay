@@ -1,18 +1,23 @@
-package com.project.raizPay.payment;
+package com.project.raizPay.payment.entity;
 
 import com.project.raizPay.common.entity.Money;
 import com.project.raizPay.common.enums.RefundStatus;
 import jakarta.persistence.*;
+import lombok.*;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
-import javax.annotation.processing.Generated;
 import java.time.LocalDateTime;
 import java.util.Map;
 import java.util.UUID;
 
 @Entity
 @Table(name = "refund")
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
 public class Refund {
 
     @Id

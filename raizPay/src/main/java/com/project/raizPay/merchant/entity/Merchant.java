@@ -4,11 +4,17 @@ package com.project.raizPay.merchant.entity;
 import com.project.raizPay.common.enums.BusinessType;
 import com.project.raizPay.common.enums.MerchantStatus;
 import jakarta.persistence.*;
+import lombok.*;
 
 import java.util.UUID;
 
 @Entity
 @Table(name = "merchant")
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
 public class Merchant {
 
     @Id
@@ -17,7 +23,6 @@ public class Merchant {
 
     @Column(nullable = false, length = 200)
     private String name;
-
 
     @Column(unique = true, nullable = false)
     private String email;
@@ -34,7 +39,6 @@ public class Merchant {
 
     @Column(length = 200)
     private String websiteUrl;
-
 
     @Column(length = 200, nullable = false)
     @Enumerated(EnumType.STRING)

@@ -1,9 +1,10 @@
-package com.project.raizPay.payment;
+package com.project.raizPay.payment.entity;
 
 import com.project.raizPay.common.entity.Money;
 import com.project.raizPay.common.enums.PaymentMethod;
 import com.project.raizPay.common.enums.PaymentStatus;
 import jakarta.persistence.*;
+import lombok.*;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
@@ -13,6 +14,11 @@ import java.util.UUID;
 
 @Entity
 @Table(name = "payment")
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
 public class Payment {
 
     @Id

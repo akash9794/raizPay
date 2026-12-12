@@ -29,7 +29,6 @@ public class DlqEvent {
     @Column(nullable = false, columnDefinition = "jsonb")
     private Map<String, Object> payload;
 
-
     private LocalDateTime movedAt;
 
     private LocalDateTime replayedAt;

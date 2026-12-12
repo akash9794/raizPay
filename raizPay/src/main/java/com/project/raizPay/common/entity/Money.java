@@ -1,18 +1,21 @@
 package com.project.raizPay.common.entity;
 
 import jakarta.persistence.Embeddable;
+import lombok.AllArgsConstructor;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 
-@Embeddable
 //this annotation enables us to use this class with all other tables too
+@Embeddable
+@Getter
+@NoArgsConstructor
+@AllArgsConstructor
+@EqualsAndHashCode
 public class Money {
 
     private int amountUnits;
     private String currency;
-
-    private Money(int amountUnits, String currency) {
-        this.amountUnits = amountUnits;
-        this.currency = currency;
-    }
 
     public static Money  inr(int amountUnits) {
         return new Money(amountUnits, "INR");

@@ -2,11 +2,17 @@ package com.project.raizPay.merchant.entity;
 
 import com.project.raizPay.common.enums.Environment;
 import jakarta.persistence.*;
+import lombok.*;
 
 import java.util.UUID;
 
 @Entity
 @Table(name = "api_key")
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
 public class ApiKey {
 
     @Id
@@ -23,11 +29,16 @@ public class ApiKey {
     @Column(nullable = false, length = 200)
     private String keySecretHash;
 
+    @Column(length = 200)
+    private String previousKeySecretHash;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 10)
     private Environment environment;
 
     @Column(nullable = false)
+    @Builder.Default //bcz of this enabled will be automatically get true,
+    //else only the value that are passed in builder are set and this will be set as false
     private boolean enabled = true;
 
     private java.time.LocalDateTime lastUsedAt;

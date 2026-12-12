@@ -12,7 +12,7 @@ public class SettlementPayment {
 
     //this will prevent to make new column in this Table (for easy coding purpose)
     //there will be no column names settlement
-    @MapsId()
+    @MapsId("settlementId")
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "settlement_id", nullable = false)
     private Settlement settlement;
